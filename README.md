@@ -48,8 +48,8 @@ now      : AI Vision 과정 — 머신비전부터 서비스 배포까지
 </a>
 
 <p>
-  <a href="https://github.com/hasol0129/pose-based-action-recognition"><img src="./assets/card-pose.svg" width="49%" alt="Pose-based Action Recognition"/></a>
-  <a href="https://github.com/hasol0129/machine-vision-inspection"><img src="./assets/card-inspection.svg" width="49%" alt="Machine Vision Inspection"/></a>
+  <a href="https://github.com/hasol0129/subject10-pose-action"><img src="./assets/card-pose.svg" width="49%" alt="Pose-based Action Recognition"/></a>
+  <a href="https://github.com/hasol0129/subject9-machinevision"><img src="./assets/card-inspection.svg" width="49%" alt="Machine Vision Inspection"/></a>
 </p>
 
 <br/>
