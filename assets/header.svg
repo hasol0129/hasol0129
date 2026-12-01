@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e17"/>
+      <stop offset="1" stop-color="#121a2b"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1f2a40"/>
+    </pattern>
+    <clipPath id="box"><rect x="800" y="56" width="270" height="334"/></clipPath>
+    <style>
+      .sans{font-family:'Pretendard','Segoe UI','Noto Sans KR','Apple SD Gothic Neo',sans-serif}
+      .mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace}
+      .bone{stroke:#e6edf3;stroke-width:4;stroke-linecap:round;opacity:.9}
+      .kp{fill:#0a0e17;stroke-width:3}
+      .l{stroke:#22d3ee}.r{stroke:#a78bfa}
+      .blink{animation:b 1.2s steps(1) infinite}
+      @keyframes b{50%{opacity:0}}
+    </style>
+  </defs>
+
+  <rect width="1200" height="420" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="420" rx="20" fill="url(#dots)"/>
+
+  <!-- left: text -->
+  <text x="80" y="110" class="mono" font-size="18" fill="#22d3ee">~/hasol0129 $ whoami<tspan class="blink" fill="#e6edf3">▌</tspan></text>
+  <text x="76" y="200" class="sans" font-size="80" font-weight="800" fill="#f0f6fc" letter-spacing="-2">Hasol Park</text>
+  <text x="80" y="246" class="sans" font-size="26" font-weight="600" fill="url(#acc)">Computer Vision · AI Service Developer</text>
+  <text x="80" y="290" class="sans" font-size="19" fill="#8b949e">카메라 속 사람의 자세와 동작을 읽고,</text>
+  <text x="80" y="318" class="sans" font-size="19" fill="#8b949e">그 모델을 실제로 쓰이는 서비스로 만듭니다.</text>
+
+  <g class="mono" font-size="14">
+    <rect x="80" y="346" width="138" height="30" rx="15" fill="#22d3ee" fill-opacity=".12" stroke="#22d3ee" stroke-opacity=".5"/>
+    <text x="149" y="366" text-anchor="middle" fill="#67e8f9">pose estimation</text>
+    <rect x="228" y="346" width="160" height="30" rx="15" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".5"/>
+    <text x="308" y="366" text-anchor="middle" fill="#c4b5fd">action recognition</text>
+    <rect x="398" y="346" width="132" height="30" rx="15" fill="#e6edf3" fill-opacity=".06" stroke="#e6edf3" stroke-opacity=".3"/>
+    <text x="464" y="366" text-anchor="middle" fill="#c9d1d9">model serving</text>
+  </g>
+
+  <!-- right: detection box + skeleton -->
+  <rect x="800" y="56" width="270" height="334" fill="#22d3ee" fill-opacity=".03" stroke="#22d3ee" stroke-width="2"/>
+  <rect x="800" y="28" width="252" height="28" fill="#22d3ee"/>
+  <text x="810" y="48" class="mono" font-size="15" font-weight="700" fill="#0a0e17">person 0.97 · action: wave</text>
+  <g stroke="#22d3ee" stroke-width="5" fill="none">
+    <path d="M800 80 V56 H824"/><path d="M1046 56 H1070 V80"/>
+    <path d="M800 366 V390 H824"/><path d="M1046 390 H1070 V366"/>
+  </g>
+  <g clip-path="url(#box)">
+    <rect x="800" y="-60" width="270" height="60" fill="url(#scan)">
+      <animate attributeName="y" values="-60;390" dur="3s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <g>
+    <!-- torso / legs -->
+    <line class="bone" x1="895" y1="150" x2="975" y2="150"/>
+    <line class="bone" x1="895" y1="150" x2="910" y2="250"/>
+    <line class="bone" x1="975" y1="150" x2="960" y2="250"/>
+    <line class="bone" x1="910" y1="250" x2="960" y2="250"/>
+    <line class="bone" x1="910" y1="250" x2="903" y2="312"/>
+    <line class="bone" x1="903" y1="312" x2="900" y2="372"/>
+    <line class="bone" x1="960" y1="250" x2="968" y2="312"/>
+    <line class="bone" x1="968" y1="312" x2="972" y2="372"/>
+    <!-- left arm (static) -->
+    <line class="bone" x1="895" y1="150" x2="878" y2="205"/>
+    <line class="bone" x1="878" y1="205" x2="872" y2="258"/>
+    <!-- right arm (waving) -->
+    <line class="bone" x1="975" y1="150" x2="1018" y2="128"/>
+    <line class="bone" x1="1018" y1="128" x2="1005" y2="72">
+      <animate attributeName="x2" values="1005;1045;1005" dur="1.1s" repeatCount="indefinite"/>
+      <animate attributeName="y2" values="72;80;72" dur="1.1s" repeatCount="indefinite"/>
+    </line>
+    <!-- head -->
+    <line class="bone" x1="935" y1="118" x2="935" y2="150" opacity=".5"/>
+    <circle cx="935" cy="102" r="20" fill="none" stroke="#e6edf3" stroke-width="3" opacity=".5"/>
+
+    <!-- keypoints -->
+    <circle class="kp l" cx="927" cy="98" r="4"/><circle class="kp r" cx="943" cy="98" r="4"/>
+    <circle class="kp l" cx="935" cy="108" r="4"/>
+    <circle class="kp l" cx="895" cy="150" r="6"/><circle class="kp r" cx="975" cy="150" r="6"/>
+    <circle class="kp l" cx="878" cy="205" r="6"/><circle class="kp r" cx="1018" cy="128" r="6"/>
+    <circle class="kp l" cx="872" cy="258" r="6"/>
+    <circle class="kp r" cx="1005" cy="72" r="6">
+      <animate attributeName="cx" values="1005;1045;1005" dur="1.1s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="72;80;72" dur="1.1s" repeatCount="indefinite"/>
+    </circle>
+    <circle class="kp l" cx="910" cy="250" r="6"/><circle class="kp r" cx="960" cy="250" r="6"/>
+    <circle class="kp l" cx="903" cy="312" r="6"/><circle class="kp r" cx="968" cy="312" r="6"/>
+    <circle class="kp l" cx="900" cy="372" r="6"/><circle class="kp r" cx="972" cy="372" r="6"/>
+  </g>
+
+  <text x="1070" y="410" text-anchor="end" class="mono" font-size="12" fill="#484f58">yolo11n-pose · 17 keypoints · track_id 1</text>
+</svg>
