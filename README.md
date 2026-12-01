@@ -56,8 +56,7 @@ now      : AI Vision 과정 — 머신비전부터 서비스 배포까지
 
 <div align="center">
 
-<a href="mailto:YOUR_PUBLIC_EMAIL"><img src="https://img.shields.io/badge/Email-0a0e17?style=for-the-badge&logo=gmail&logoColor=22d3ee"/></a>
-<a href="https://YOUR_BLOG_URL"><img src="https://img.shields.io/badge/Blog-0a0e17?style=for-the-badge&logo=velog&logoColor=a78bfa"/></a>
+<a href="mailto:meguru01010101@gmail.com"><img src="https://img.shields.io/badge/Email-0a0e17?style=for-the-badge&logo=gmail&logoColor=22d3ee"/></a>
 <img src="https://komarev.com/ghpvc/?username=hasol0129&style=for-the-badge&color=22d3ee&label=VISITORS" alt="visitors"/>
 
 </div>
